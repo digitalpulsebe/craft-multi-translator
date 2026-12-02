@@ -483,7 +483,7 @@ class TranslateService extends Component
             ->draftOf($entry)
             ->status(null);
 
-        if ($entry->getSection()->propagationMethod === PropagationMethod::None) {
+        if ($entry->getSection()?->propagationMethod === PropagationMethod::None) {
             $query->siteId($entry->siteId);
         } else {
             $query->site('*');
