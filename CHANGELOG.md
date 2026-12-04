@@ -1,6 +1,6 @@
 # Release Notes for Multi Translator
 
-## Unreleased
+## 2.33.0 - 2026-12-04
 
 ### Added
 
