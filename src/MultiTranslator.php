@@ -20,6 +20,7 @@ use craft\services\UserPermissions;
 use craft\web\twig\variables\CraftVariable;
 use craft\web\UrlManager;
 use digitalpulsebe\craftmultitranslator\elements\actions\Translate;
+use digitalpulsebe\craftmultitranslator\integrations\freeform\FreeformIntegration;
 use digitalpulsebe\craftmultitranslator\models\Settings;
 use digitalpulsebe\craftmultitranslator\services\SettingsService;
 use digitalpulsebe\craftmultitranslator\services\TargetSitesService;
@@ -74,6 +75,9 @@ class MultiTranslator extends Plugin
             $this->registerFieldActionMenuItems();
             $this->registerPermissions();
             $this->registerActions();
+
+            // optional integrations
+            FreeformIntegration::register($this);
         });
     }
 
@@ -302,6 +306,10 @@ JS;
         if (Craft::$app->user->checkPermission('multiTranslateContent')) {
             $nav['subnav']['glossaries'] = ['label' => Craft::t('multi-translator', 'Glossaries'), 'url' => 'multi-translator/glossaries'];
             $nav['subnav']['style-rules'] = ['label' => Craft::t('multi-translator', 'Style Rules'), 'url' => 'multi-translator/style-rules'];
+        }
+
+        if ($freeformNavItem = FreeformIntegration::getCpNavItem()) {
+            $nav['subnav']['freeform'] = $freeformNavItem;
         }
 
         if (Craft::$app->user->checkPermission('multiTranslateSettings')) {

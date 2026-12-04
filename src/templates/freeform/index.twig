@@ -1,0 +1,91 @@
+{% extends "_layouts/cp" %}
+{% import '_includes/forms' as forms %}
+
+{% set title = 'Freeform Forms'|t('multi-translator') %}
+{% set selectedSubnavItem = 'freeform' %}
+
+{% set crumbs = [
+    { label: 'Multi Translator'|t('multi-translator'), url: url('multi-translator') },
+] %}
+
+{% block content %}
+    <p>
+        {{ 'Translate the texts of Freeform forms into the per-site translations of the form builder: form messages, field labels, instructions, placeholders, error messages, option labels, HTML and rich text content, page names and button labels.'|t('multi-translator') }}
+    </p>
+    <p class="light">
+        {{ 'Existing translations of the target sites are overwritten. Texts with Twig code, email notifications and Freeform’s own static messages are not translated.'|t('multi-translator') }}
+    </p>
+    <p class="warning has-icon">
+        <span class="icon" aria-hidden="true"></span>
+        <span>{{ 'Close the form in the form builder while it is being translated: saving a form that was opened before overwrites the new translations.'|t('multi-translator') }}</span>
+    </p>
+
+    {% if forms is empty %}
+        <p class="zilch">{{ 'No forms you can edit.'|t('multi-translator') }}</p>
+    {% else %}
+        <form method="post" accept-charset="UTF-8">
+            {{ csrfInput() }}
+            {{ actionInput('multi-translator/freeform/translate') }}
+            {{ redirectInput('multi-translator/freeform') }}
+
+            <table class="data fullwidth">
+                <thead>
+                <tr>
+                    <th class="thin"><span class="visually-hidden">{{ 'Select'|t('multi-translator') }}</span></th>
+                    <th>{{ 'Name'|t('multi-translator') }}</th>
+                    <th>{{ 'Handle'|t('multi-translator') }}</th>
+                    <th>{{ 'Sites'|t('multi-translator') }}</th>
+                    <th>{{ 'Translations enabled'|t('multi-translator') }}</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for form in forms %}
+                    {% set inputId = 'freeform-form-' ~ form.id %}
+                    <tr>
+                        <td class="thin checkbox-cell">
+                            <input type="checkbox" class="checkbox" id="{{ inputId }}" name="formIds[]" value="{{ form.id }}" {% if form.id in selectedFormIds %}checked{% endif %}>
+                            <label for="{{ inputId }}"><span class="visually-hidden">{{ form.name }}</span></label>
+                        </td>
+                        <td><label for="{{ inputId }}">{{ form.name }}</label></td>
+                        <td><code>{{ form.handle }}</code></td>
+                        <td>{{ form.sites|join(', ') }}</td>
+                        <td>
+                            <span class="status {{ form.translationsEnabled ? 'live' : 'disabled' }}" role="img" aria-hidden="true"></span>
+                            {{ form.translationsEnabled ? 'Yes'|t('app') : 'No'|t('app') }}
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+
+            <hr>
+
+            {{ forms.selectField({
+                label: 'Source site'|t('multi-translator'),
+                instructions: 'Texts are taken from this site’s translations, or from the form builder when the site has no translation.'|t('multi-translator'),
+                id: 'sourceSiteId',
+                name: 'sourceSiteId',
+                options: sourceSiteOptions,
+                value: defaultSourceSiteId,
+            }) }}
+
+            {{ forms.selectField({
+                label: 'Translate to'|t('multi-translator'),
+                instructions: 'Forms are only translated to the sites they are available in. The source site itself is skipped.'|t('multi-translator'),
+                id: 'target',
+                name: 'target',
+                options: targetOptions,
+            }) }}
+
+            {{ forms.lightswitchField({
+                label: 'Enable translations on forms where they are off'|t('multi-translator'),
+                instructions: 'Freeform only uses the translations of a form when “Enable Translations” is on in its settings.'|t('multi-translator'),
+                id: 'enableTranslations',
+                name: 'enableTranslations',
+                on: true,
+            }) }}
+
+            <button type="submit" class="btn submit">{{ 'Translate'|t('multi-translator') }}</button>
+        </form>
+    {% endif %}
+{% endblock %}

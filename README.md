@@ -94,6 +94,8 @@ For non-admin users, enable permissions under the 'Multi Translator' section:
 - 'Translate Content in bulk (element action)'
   - enables the bulk actions to [translate in bulk](#translate-in-bulk)
 
+Translating [Freeform forms](#translate-freeform-forms) requires 'Translate Content' and Freeform's permission to manage the forms.
+
 ## Supported field types
 
 - craft\fields\PlainText
@@ -167,6 +169,29 @@ They are applied when translating into the target languages supported by DeepL (
 
 Custom instructions require DeepL's next-generation language model. If the plugin is configured to use the classic model,
 translations using custom instructions are upgraded to the next-generation model automatically.
+
+### Translate Freeform forms
+
+With [Freeform](https://plugins.craftcms.com/freeform) 5.7+ **Pro** and *Site-Aware Forms* enabled, a 'Freeform Forms'
+page appears in the Multi Translator section. Select one or more forms, a source site and a target (a site, a target group
+or 'All sites'), and the translation runs in the queue. The result is stored in the per-site translations of the form
+builder, exactly as if they were entered in its 'Translations' mode. Link to a form directly with
+`admin/multi-translator/freeform?formId=<id>`.
+
+Translated: form name and messages (success, error, processing, pending, expired, limit reached), field labels,
+instructions, placeholders, default values, error messages, labels of custom options, HTML and Rich Text content,
+page names and button labels.
+
+- Existing translations of the target site are overwritten, other sites are left untouched.
+- Forms are only translated to the sites they are available in.
+- Freeform only uses the translations of a form when 'Enable Translations' is on in its settings: the page can switch it on.
+- Not translated: texts containing Twig, code-like values (e.g. placeholders like `ORD-12345`, `https://` or an email address), options from elements or predefined lists, Table, Cards and Opinion Scale
+  layouts, email notification templates (these are not site-aware in Freeform) and Freeform's static messages
+  (use Craft's [static message translations](https://craftcms.com/docs/5.x/system/sites.html#static-message-translations) for these).
+- Close a form in the form builder while it is being translated: saving a form that was opened before overwrites the new translations.
+
+Requires the 'Translate Content' permission, the 'Edit site' permissions for the source and target sites and the
+permission to manage the form in Freeform.
 
 ## Extending with events
 

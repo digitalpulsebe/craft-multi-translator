@@ -105,11 +105,7 @@ class TranslateService extends Component
             ];
         }
 
-        if ($this->getApiProvider()?->supportsNativeArrayTranslation()) {
-            $translatedValues = $this->translateSerializedFieldsAsArray($serializedElementFields, $sourceSite, $targetSite);
-        } else {
-            $translatedValues = $this->translateSerializedFieldsAsHtml($serializedElementFields, $sourceSite, $targetSite);
-        }
+        $translatedValues = $this->translateValues($serializedElementFields, $sourceSite, $targetSite);
 
         // find or create target (destination)
         $targetElement = $this->findTargetElement($source, $targetSite->id);
@@ -186,6 +182,23 @@ class TranslateService extends Component
         }
 
         return $targetElement;
+    }
+
+    /**
+     * Translate all string values of a (nested) array with the configured provider, in as few requests as possible.
+     * Keys and structure are kept, empty and non-string values are returned untouched.
+     * Keys must not contain dots: nested values are addressed by their dot path.
+     *
+     * @param array $values e.g. ['title' => '...', 'fields' => ['body' => '...']]
+     * @return array the same structure with translated values
+     */
+    public function translateValues(array $values, Site $sourceSite, Site $targetSite): array
+    {
+        if ($this->getApiProvider()?->supportsNativeArrayTranslation()) {
+            return $this->translateSerializedFieldsAsArray($values, $sourceSite, $targetSite);
+        }
+
+        return $this->translateSerializedFieldsAsHtml($values, $sourceSite, $targetSite);
     }
 
     /**
