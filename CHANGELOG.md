@@ -1,5 +1,11 @@
 # Release Notes for Multi Translator
 
+## 2.32.1 - 2026-12-04
+
+### Fixed
+
+- Fix opening nested entries when "Save as draft" is on (fixes #145) (thx @ymilin)
+
 ## 2.32.0 - 2026-11-27
 
 ### Added
