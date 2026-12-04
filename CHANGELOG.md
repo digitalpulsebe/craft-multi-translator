@@ -1,5 +1,12 @@
 # Release Notes for Multi Translator
 
+## 2.33.0 - 2026-12-04
+
+### Added
+
+- Translate Freeform forms (Freeform 5.7+ Pro with Site-Aware Forms): a new 'Freeform Forms' page translates form messages, field labels, instructions, placeholders, option labels, HTML and rich text content, page names and button labels into the per-site translations of the form builder. (#113)
+- `TranslateService::translateValues()` translates the string values of any (nested) array with the configured provider.
+
 ## 2.32.1 - 2026-12-04
 
 ### Fixed
