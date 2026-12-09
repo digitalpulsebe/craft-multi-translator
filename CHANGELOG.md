@@ -1,5 +1,11 @@
 # Release Notes for Multi Translator
 
+## 2.33.1 - 2026-12-09
+
+### Fixed
+
+- Support Vizy 4: translating a Vizy field no longer fails with "Call to undefined method VizyContentNode::serializeValue()". Vizy 3 stays supported. (fixes #148)
+
 ## 2.33.0 - 2026-12-04
 
 ### Added
