@@ -342,7 +342,7 @@ class TranslateService extends Component
         if (isset($translatedValues['title'])) {
             $target->title = $translatedValues['title'];
 
-            if ($target->slug && $this->getProviderSettings()->getResetSlug()) {
+            if ($target->slug && $target->slug !== '__home__' && $this->getProviderSettings()->getResetSlug()) {
                 $target->slug = null;
             }
         }
