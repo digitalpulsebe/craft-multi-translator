@@ -1,5 +1,11 @@
 # Release Notes for Multi Translator
 
+## 2.33.2 - 2026-12-18
+
+### Fixed
+
+- Never reset the slug of a Single when translating, so the slug of the homepage and other singles stays intact. (#149)
+
 ## 2.33.1 - 2026-12-09
 
 ### Fixed
