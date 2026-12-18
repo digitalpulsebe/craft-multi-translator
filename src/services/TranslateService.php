@@ -15,6 +15,7 @@ use craft\enums\PropagationMethod;
 use craft\errors\ElementNotFoundException;
 use craft\errors\InvalidElementException;
 use craft\errors\UnsupportedSiteException;
+use craft\models\Section;
 use craft\models\Site;
 use digitalpulsebe\craftmultitranslator\base\FieldSerializer;
 use digitalpulsebe\craftmultitranslator\events\ElementTranslationEvent;
@@ -342,7 +343,10 @@ class TranslateService extends Component
         if (isset($translatedValues['title'])) {
             $target->title = $translatedValues['title'];
 
-            if ($target->slug && $this->getProviderSettings()->getResetSlug()) {
+            // the slug of a single is fixed, never regenerate it from the translated title
+            $isSingle = $target instanceof Entry && $target->getSection()?->type === Section::TYPE_SINGLE;
+
+            if ($target->slug && !$isSingle && $this->getProviderSettings()->getResetSlug()) {
                 $target->slug = null;
             }
         }
